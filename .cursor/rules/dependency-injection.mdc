@@ -1,0 +1,25 @@
+---
+description: Injeção de dependências com Provider.
+globs: ["lib/**"]
+---
+
+# Injeção de dependências
+
+## Objetivo
+Registrar dependências (View Models, repositórios) via Provider; evitar instanciação direta de serviços em widgets.
+
+## Regras
+- **Lib:** Provider (`provider`); registro no `main.dart` com `MultiProvider` (ex.: `ChangeNotifierProvider<HomeViewModel>`, `Provider<DividedListsRepository>`).
+- **Ciclo de vida:** View Models criados em `create` do `ChangeNotifierProvider`; repositórios podem ser `Provider.value` ou criados no `create` do View Model.
+- **Boot:** `runApp(MultiProvider(providers: [...], child: MaterialApp(...)))`; garantir que repositórios estejam registrados antes dos View Models que os consomem (ex.: `Provider<DividedListsRepository>` antes de `ChangeNotifierProvider<HomeViewModel>`).
+- **Widgets:** Não instanciar repositórios ou serviços dentro de widgets; obter via `context.read<T>()` ou `context.watch<T>()`.
+- **Ordem:** Registrar dependências na ordem de uso (ex.: repositório antes do View Model que o recebe no construtor).
+
+## Mocks / ambientes
+- Em testes: usar `MultiProvider` com `ChangeNotifierProvider.value` ou `Provider.value` passando instâncias fake/mock.
+- Preferir fakes ou stubs quando possível; mocks (ex.: mocktail) para interfaces quando necessário.
+
+## Checklist
+- [ ] Dependências registradas no main.dart via MultiProvider
+- [ ] Nenhum SharedPreferences.getInstance() ou serviço pesado instanciado em widget
+- [ ] View Models e repositórios obtidos via context.read/watch; não criados com new na árvore de widgets

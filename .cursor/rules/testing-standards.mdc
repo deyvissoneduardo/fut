@@ -1,0 +1,28 @@
+---
+description: Padrões de testes (unit, widget, integration).
+globs: ["test/**", "integration_test/**"]
+---
+
+# Padrões de testes
+
+## Objetivo
+Definir tipos de teste, estrutura de pastas e boas práticas para unit, widget e integration tests.
+
+## Regras
+- **Tipos:** Unit para controllers e lógica; widget para componentes de UI; integration para fluxos E2E quando houver `integration_test/`.
+- **Estrutura:** Espelhar `lib/` em `test/` quando fizer sentido (ex.: `test/app/modules/home/home_controller_test.dart`).
+- **Mock vs fake:** Preferir fakes para dependências simples; mocks (mocktail/mockito) para interfaces quando necessário; em GetX, usar `Get.replace()`/`Get.put()` com fakes em testes.
+- **Cobertura:** Buscar cobertura em controllers e regras de negócio; widget tests para telas críticas.
+- **Execução:** `flutter test` para rodar todos; em CI, executar antes do merge.
+- **Fixtures/seeds:** Dados de teste em `test/fixtures/` ou constantes no próprio arquivo de teste; evitar dados reais ou sensíveis.
+
+## Anti-padrões
+- Testes que dependem de ordem de execução ou estado global não resetado.
+- Chamadas de rede ou SharedPreferences reais em unit tests sem mock/fake.
+- Testes de widget que acoplam à navegação real (preferir injetar controller ou rota mockada).
+
+## Checklist
+- [ ] Controllers com unit tests; mocks/fakes para SharedPreferences e serviços
+- [ ] Widgets críticos com widget tests
+- [ ] Nenhuma dependência externa real em unit tests sem substituição
+- [ ] `flutter test` passando antes de PR

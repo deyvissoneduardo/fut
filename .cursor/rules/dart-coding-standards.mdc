@@ -1,0 +1,35 @@
+---
+description: Padrões de código Dart do projeto.
+alwaysApply: true
+---
+
+# Padrões de código Dart
+
+## Objetivo
+Manter código Dart consistente, legível e alinhado ao Effective Dart e ao `analysis_options.yaml` (flutter_lints).
+
+## Regras
+- **Formatter:** Usar `dart format`; linhas até 80 caracteres quando possível (seguir guia Flutter quando aplicável).
+- **Imports:** Ordem — dart → flutter → pacotes externos → relativos; agrupar com linha em branco; evitar imports não usados.
+- **Naming:** `PascalCase` para classes; `camelCase` para membros, variáveis, funções e enums; `snake_case` para arquivos.
+- **Null-safety:** Código sound null-safe; evitar `!` exceto quando o valor for garantidamente não nulo.
+- **Const:** Usar `const` em construtores e em `build()` sempre que possível para reduzir rebuilds.
+- **Async/await:** Preferir `async`/`await` com tratamento de erro; usar `Future`/`Stream` conforme o caso.
+- **Extensions:** Agrupar em arquivos por tema (ex.: `form_helper.dart` com extensões de `BuildContext`).
+- **Logs:** Não usar `print` em produção; preferir `log()` de `dart:developer` ou pacote de logging estruturado.
+- **Funções:** Curtas e com propósito único; buscar menos de 20 linhas quando possível.
+- **Documentação:** Comentários `///` em APIs públicas; explicar o “porquê”, não o “o quê”.
+
+## Anti-padrões
+- Evitar abreviações obscuras; preferir nomes descritivos.
+- Evitar comentários redundantes que repetem o código.
+- Evitar operações pesadas ou chamadas de rede dentro de `build()`.
+- Evitar trailing comments.
+
+## Checklist
+- [ ] `dart analyze` sem erros/lints
+- [ ] Imports ordenados e sem não utilizados
+- [ ] Nomes em PascalCase/camelCase/snake_case conforme tipo
+- [ ] Uso de `const` onde aplicável
+- [ ] Sem `print` em código de produção
+- [ ] APIs públicas com doc comment quando relevante

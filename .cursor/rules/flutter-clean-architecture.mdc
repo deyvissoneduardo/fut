@@ -1,0 +1,36 @@
+---
+description: Camadas e direções de dependência para evolução em direção à Clean Architecture.
+globs: ["lib/**"]
+---
+
+# Arquitetura (Clean Architecture – orientação)
+
+## Objetivo
+Organizar o app em camadas (presentation / domain / data) com dependências apontando para dentro (domain independente; data e presentation dependem do domain).
+
+## Estrutura por feature (alvo)
+- **Presentation:** widgets, páginas, controllers da UI (ex.: GetX Controller/GetView).
+- **Domain:** entidades, contratos de repositório (interfaces), use cases — sem dependência de Flutter/Get.
+- **Data:** implementações de repositório, DTOs, fontes (API, SharedPreferences); DTOs só na camada data.
+
+## Estado atual do projeto
+- Estrutura por **módulo** em `app/modules/<feature>/`: `*_controller.dart`, `*_bindings.dart`, `*_page.dart`, `page/`, `widgets/`.
+- **Core** em `app/core/` para extensões e helpers compartilhados.
+- Ainda não há camadas domain/data explícitas; lógica e persistência estão no controller.
+
+## Direções de dependência (quando evoluir)
+- Presentation → Domain (use cases, entidades).
+- Data → Domain (implementa contratos do domain).
+- Domain não importa presentation nem data.
+- DTOs apenas em data; domain usa entidades.
+
+## Anti-padrões
+- Colocar regras de negócio em controllers ou em widgets.
+- DTOs ou modelos de API vazando para a UI sem mapeamento para entidades.
+- Domain importando Get/Flutter ou implementações concretas de data.
+
+## Checklist
+- [ ] Novas features com controller/bindings/page em `app/modules/<feature>/`
+- [ ] Lógica reutilizável em `app/core/` ou (futuro) domain
+- [ ] Ao introduzir domain/data: manter dependências apontando para o domain
+- [ ] DTOs e persistência isolados da UI

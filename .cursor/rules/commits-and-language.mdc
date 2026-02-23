@@ -1,0 +1,28 @@
+---
+description: Commits semânticos e convenções de PR em pt-BR.
+alwaysApply: true
+---
+
+# Commits e idioma
+
+## Objetivo
+Usar commits semânticos em pt-BR e padrão claro para PRs (título, descrição, referências).
+
+## Padrões
+- **Formato:** `<tipo>: <título curto>` (ex.: `feat: adiciona tela de configurações`). Corpo opcional explicando o quê e por quê.
+- **Tipos:** `feat` (nova funcionalidade), `fix` (correção), `chore` (tarefas de build/ferramentas), `docs` (documentação), `refactor` (refatoração sem mudança de comportamento), `test` (testes).
+- **Idioma:** Título e descrição em **pt-BR**.
+- **Referências:** Incluir `#issue` ou "Ref: PR #n" no corpo quando aplicável.
+- **PRs:** Título em pt-BR, descrição com contexto e checklist quando relevante; usar labels se o time adotar.
+
+## Exemplos curtos
+- `feat: divide lista de nomes em times de 5`
+- `fix: corrige persistência ao reordenar listas`
+- `chore: atualiza dependência get para ^4.7`
+- `refactor: extrai lógica de sorteio para o controller`
+
+## Checklist
+- [ ] Título do commit com tipo e descrição curta em pt-BR
+- [ ] Corpo do commit com explicação quando necessário
+- [ ] Issues/PRs referenciados no corpo
+- [ ] PR com título e descrição claros em pt-BR

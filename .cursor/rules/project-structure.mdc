@@ -1,0 +1,29 @@
+---
+description: Estrutura de pastas e convenções de nomes do projeto.
+globs: ["lib/**", "test/**", "integration_test/**", "assets/**"]
+---
+
+# Estrutura do projeto
+
+## Objetivo
+Manter organização por feature/módulo, core compartilhado e convenções de nomes previsíveis.
+
+## Regras
+- **Raiz do app:** `lib/main.dart` como entry point; `lib/app/` para módulos e core.
+- **Por feature:** `lib/app/modules/<feature>/` contém: `<feature>_page.dart`, `<feature>_controller.dart`, `<feature>_bindings.dart`; subpastas `page/` (subpáginas), `widgets/` (widgets da feature).
+- **Core:** `lib/app/core/` para extensões, helpers, temas e utilitários compartilhados (ex.: `form_helper.dart`).
+- **Nomes de arquivos:** `snake_case`; páginas principais `*_page.dart`; controllers `*_controller.dart`; bindings `*_bindings.dart`; widgets em `widgets/` com nome descritivo (ex.: `title_time_widget.dart`).
+- **Imports:** Preferir imports relativos dentro do mesmo módulo (ex.: `./home_controller.dart`); imports de pacote para Flutter e Get.
+- **Assets:** Declarar em `pubspec.yaml` (ex.: `assets/logo.png`); colocar arquivos em `assets/`.
+- **Testes:** `test/` para unit/widget; `integration_test/` para E2E quando existir.
+
+## Exemplos curtos
+- Nova feature "settings": criar `lib/app/modules/settings/` com `settings_page.dart`, `settings_controller.dart`, `settings_bindings.dart` e, se precisar, `page/` e `widgets/`.
+- Widget reutilizável só da home: `lib/app/modules/home/widgets/nome_do_widget.dart`.
+- Helper global: `lib/app/core/nome_helper.dart`.
+
+## Checklist
+- [ ] Novas features em `app/modules/<feature>/` com controller, bindings e page
+- [ ] Core apenas para código compartilhado entre módulos
+- [ ] Arquivos em snake_case; sufixos _page, _controller, _bindings
+- [ ] Assets declarados no pubspec e em `assets/`

@@ -1,0 +1,29 @@
+---
+description: Gerenciamento de estado com Provider (ChangeNotifier).
+globs: ["lib/**"]
+---
+
+# Gerenciamento de estado
+
+## Objetivo
+Usar Provider de forma consistente: View Models com ChangeNotifier, Consumer/watch para rebuilds, separar estado da UI.
+
+## Regras
+- **Padrão:** View Models estendem `ChangeNotifier`; estado mutável privado; getters para leitura; `notifyListeners()` após alterações.
+- **Imutabilidade:** Preferir expor listas via getters que retornam cópias (ex.: `List.unmodifiable`) para evitar mutação externa; atualizar estado apenas dentro do View Model.
+- **Estrutura de estado:** Loading/erro/success como campos privados com getters; manter lógica no View Model.
+- **Side-effects:** Operações assíncronas (repositórios, etc.) no View Model; não disparar em `build()`.
+- **Consumo na UI:** `context.watch<HomeViewModel>()` onde o widget precisa rebuildar ao mudar o estado; `context.read<HomeViewModel>()` apenas para ações (sem rebuild). Usar `Consumer<HomeViewModel>` quando só uma parte da árvore precisa reagir.
+- **Testes:** Testar View Models isoladamente com repositórios mockados; não usar SharedPreferences real.
+
+## Anti-padrões
+- Colocar lógica de negócio pesada dentro de `build()` ou em callbacks da UI.
+- Chamadas assíncronas ou pesadas dentro de `build()`.
+- Esquecer `notifyListeners()` após alterar estado no View Model.
+- Expor listas mutáveis diretamente (preferir cópias ou unmodifiable).
+
+## Checklist
+- [ ] Estado apenas em ChangeNotifier (View Model)
+- [ ] UI lê estado via context.watch/read ou Consumer
+- [ ] Loading/erro tratados no View Model e expostos à UI
+- [ ] Nenhuma lógica pesada ou async no build()
