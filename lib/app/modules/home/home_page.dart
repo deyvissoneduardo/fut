@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../core/helpers/snackbar_service.dart';
 import '../../data/database/app_database.dart';
 import '../auth/auth_notifier.dart';
+import '../games/selected_game_notifier.dart';
 import 'fute_rolando_notifier.dart';
 import 'home_view_model.dart';
 import 'page/amount_persons_page.dart';
@@ -25,6 +26,12 @@ class HomePage extends StatelessWidget {
       backgroundColor: const Color(0xFF424141),
       appBar: AppBar(
         backgroundColor: const Color(0xFF424141),
+        leading: IconButton(
+          icon: const Icon(Icons.list, color: Colors.white),
+          tooltip: 'Jogos',
+          onPressed: () =>
+              context.read<SelectedGameNotifier>().clearSelection(),
+        ),
         title: const Icon(Icons.sports_soccer, color: Colors.white, size: 35),
         centerTitle: true,
         actions: [

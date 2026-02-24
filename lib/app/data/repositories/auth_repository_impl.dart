@@ -25,10 +25,17 @@ class AuthRepositoryImpl implements AuthRepository {
       return Success(LoginResponse.fromMap(result.data));
     } on DioException catch (e) {
       _restClient.logger.error('Falha na requisição de login');
-      final msg = e.response?.data?['message'] as String? ??
-          e.message ??
-          'Erro na requisição';
+      final msg = _extractMessage(e, 'Erro na requisição');
       return Failure(RepositoryException(msg));
     }
+  }
+
+  String _extractMessage(DioException e, String fallback) {
+    final data = e.response?.data;
+    if (data is Map && data['message'] != null) {
+      return data['message'] as String;
+    }
+    if (data is String) return data;
+    return e.message ?? fallback;
   }
 }

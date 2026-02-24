@@ -25,10 +25,12 @@ class LoggingInterceptor extends Interceptor {
 
   @override
   void onResponse(Response response, ResponseInterceptorHandler handler) {
+    final hasAuth =
+        response.requestOptions.headers.containsKey('Authorization');
     logger.debug(
-      '✅ RESPONSE[${response.statusCode}] => PATH: ${response.requestOptions.path}',
+      '✅ RESPONSE[${response.statusCode}] => PATH: ${response.requestOptions.path}'
+      ' | auth: $hasAuth',
     );
-
     handler.next(response);
   }
 
